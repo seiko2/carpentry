@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import worker from '../dist/server/index.js';
 function setup(){
   const sqlite=new DatabaseSync(':memory:');
-  for(const name of ['0000_workshop','0001_office'])sqlite.exec(readFileSync('drizzle/'+name+'.sql','utf8'));
+  for(const name of ['0000_workshop','0001_office','0002_customer_sessions'])sqlite.exec(readFileSync('drizzle/'+name+'.sql','utf8'));
   function stmt(query,args=[]){
     const sql=sqlite.prepare(query);
     return {bind:(...values)=>stmt(query,values),first:()=>sql.get(...args)||null,all:()=>({results:sql.all(...args)}),run:()=>({meta:sql.run(...args)})};
@@ -59,4 +59,25 @@ test('storefront, staff access, checkout, uploads, quotes and finance',async()=>
   assert.equal((await get('/api/admin/leave')).rows[0].status,'approved');
   await post('/api/admin/logout',{});
   assert.equal((await call('/api/admin/file?reference='+quote.reference)).status,401);
+});
+test('customer choices, OAuth exchange, session isolation and sign-out',async t=>{
+  const {env,call}=setup();
+  assert.deepEqual((await (await call('/api/customer/session')).json()).enabled,[]);
+  Object.assign(env,{AUTH0_DOMAIN:'tenant.example',AUTH0_CLIENT_ID:'test',AUTH0_CLIENT_SECRET:'test',AUTH0_CONNECTION_GOOGLE:'google-oauth2',AUTH0_CONNECTION_EMAIL:'database',AUTH0_CONNECTION_TWITTER:'twitter'});
+  for(const [method,connection] of [['google','google-oauth2'],['email','database'],['twitter','twitter']]){
+    const res=await call('/api/customer/start?provider='+method);
+    assert.equal(new URL(res.headers.get('Location')).searchParams.get('connection'),connection);
+  }
+  const bad=await call('/api/customer/callback?state=wrong&code=test');
+  assert.match(bad.headers.get('Location'),/retry/);
+  const start=await call('/api/customer/start?provider=email');
+  const state=new URL(start.headers.get('Location')).searchParams.get('state');
+  t.mock.method(globalThis,'fetch',async target=>Response.json(String(target).endsWith('/userinfo')?{sub:'db|123',name:'Customer'}:{access_token:'test'}));
+  const done=await call('/api/customer/callback?code=test&state='+state);
+  const cookie=done.headers.getSetCookie().find(x=>x.startsWith('__Host-dvd_customer')).split(';')[0];
+  const send=(path,method='GET')=>worker.fetch(new Request('https://example.test'+path,{method,headers:{cookie}}),env);
+  assert.equal((await (await send('/api/customer/session')).json()).user.label,'Customer');
+  assert.equal((await send('/api/admin/finance')).status,401);
+  await send('/api/customer/logout','POST');
+  assert.equal((await (await send('/api/customer/session')).json()).user,null);
 });

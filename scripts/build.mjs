@@ -19,7 +19,7 @@ function asset(path,method){
   return new Response(method==='HEAD'?null:Uint8Array.from(atob(item[1]),c=>c.charCodeAt(0)),{headers});
 }`;
 const modules={};
-for(const name of ['auth','shop','admin','assets','worker']){
+for(const name of ['auth','customer','shop','admin','assets','worker']){
   const code=name==='assets'?staticHandler:await fs.readFile(name+'.js','utf8');
   const names=name==='assets'?['asset']:[...code.matchAll(/export\s+(?:async\s+)?function\s+(\w+)/g)].map(m=>m[1]);
   const bundled=code.replace(/import\s*\{([^}]+)\}\s*from\s*['"]\.\/(\w+)\.js['"];?/g,'const {$1}=mod_$2;').replace(/export (?=(?:async )?function)/g,'').replace('export default','return');

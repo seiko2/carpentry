@@ -12,7 +12,7 @@
 <header>
   <div class="bar">
     <a href="/" class="brand"><img src="/assets/logo.webp" alt="" width="48" height="48"><span>DVD Furniture<small>Workshop</small></span></a>
-    <nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#workshop">The workshop</a><a href="#design">Custom design</a></nav>
+    <nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#workshop">The workshop</a><a href="#design">Custom design</a><a href="/account/">Customer account</a></nav>
     <button id="open-cart" class="cart-trigger" type="button"><svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16l1.5 15h-19L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg> Cart <span id="cart-count">0</span></button>
   </div>
 </header>
@@ -40,7 +40,7 @@
     <form id="design-form"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label><label>Describe your piece<textarea name="description" rows="4" maxlength="3000" required></textarea></label><label>Upload your design <small>Optional · JPG, PNG or PDF · up to 4 MiB</small><input name="file" type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf"></label><div id="quote-result" role="status"></div><button class="button primary">Request a quote</button></form>
   </section>
 </main>
-<footer><div><strong>DVD Furniture Workshop</strong><span>Furniture by David Shisha</span></div><a href="tel:+256778676138">+256 778 676 138</a><a href="/admin">Admin sign in</a></footer>
+<footer><div><strong>DVD Furniture Workshop</strong><span>Furniture by David Shisha</span></div><a href="tel:+256778676138">+256 778 676 138</a><a href="/account/">Customer account</a><a href="/admin">Admin sign in</a></footer>
 <dialog id="product-dialog"><div class="dialog-head"><p class="overline dark">The collection</p><button type="button" data-close aria-label="Close product details">×</button></div><div id="detail"></div></dialog>
 <dialog id="cart-dialog" class="drawer"><div class="dialog-head"><h2>Your cart</h2><button type="button" data-close aria-label="Close cart">×</button></div><div id="cart-content"></div></dialog>
 <dialog id="status-dialog"><div class="dialog-head"><h2>Your quote</h2><button type="button" data-close aria-label="Close quote details">×</button></div><div id="status-content"></div></dialog>

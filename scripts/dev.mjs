@@ -30,6 +30,7 @@ http.createServer(async(req,res)=>{
   try{
     const url='http://'+req.headers.host+req.url;
     const headers=new Headers(req.headers);
+    for(const name of [...headers.keys()])if(name.startsWith('oai-authenticated-'))headers.delete(name);
     headers.set('cf-connecting-ip',req.socket.remoteAddress||'local');
     const request=new Request(url,{headers,method:req.method,...(['GET','HEAD'].includes(req.method)?{}:{body:req,duplex:'half'})});
     const result=await worker.fetch(request,env);

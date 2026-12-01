@@ -1,3 +1,4 @@
+import {customer} from './customer.js';
 import {shop,seed} from './shop.js';
 import {auth,json,fail} from './auth.js';
 import {admin} from './admin.js';
@@ -26,6 +27,7 @@ export default {async fetch(request,env){
       if(request.headers.get('sec-fetch-site')==='cross-site')fail('Cross-site submission rejected.',403);
       request=await limitedRequest(request,path==='/api/quote'?4300000:65536);
     }
+    if(path.startsWith('/api/customer/'))return await customer(request,env,path);
     if(path.startsWith('/api/admin/')){
       const result=await auth(request,env,path);if(result)return result;
       await seed(env.DB);
