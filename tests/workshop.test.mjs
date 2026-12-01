@@ -63,7 +63,7 @@ test('storefront, staff access, checkout, uploads, quotes and finance',async()=>
 test('customer choices, OAuth exchange, session isolation and sign-out',async t=>{
   const {env,call}=setup();
   assert.deepEqual((await (await call('/api/customer/session')).json()).enabled,[]);
-  Object.assign(env,{AUTH0_DOMAIN:'tenant.example',AUTH0_CLIENT_ID:'test',AUTH0_CLIENT_SECRET:'test',AUTH0_CONNECTION_GOOGLE:'google-oauth2',AUTH0_CONNECTION_EMAIL:'database',AUTH0_CONNECTION_TWITTER:'twitter'});
+  Object.assign(env,{AUTH0_DOMAIN:'tenant.example',AUTH0_CLIENT_ID:'test',AUTH0_CONNECTION_GOOGLE:'google-oauth2',AUTH0_CONNECTION_EMAIL:'database',AUTH0_CONNECTION_TWITTER:'twitter'});
   for(const [method,connection] of [['google','google-oauth2'],['email','database'],['twitter','twitter']]){
     const res=await call('/api/customer/start?provider='+method);
     assert.equal(new URL(res.headers.get('Location')).searchParams.get('connection'),connection);

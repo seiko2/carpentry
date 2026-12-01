@@ -13,7 +13,7 @@ function redirect(location,cookies=[]){
 }
 function config(env){
   const domain=env.AUTH0_DOMAIN||'';
-  if(!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(domain)||!env.AUTH0_CLIENT_ID||!env.AUTH0_CLIENT_SECRET)return null;
+  if(!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(domain)||!env.AUTH0_CLIENT_ID)return null;
   return 'https://'+domain;
 }
 async function challenge(value){
@@ -58,7 +58,7 @@ export async function customer(req,env,path){
     const failure=()=>redirect(account+'?status=retry',[clear]);
     if(!issuer||!state||!verifier||url.searchParams.get('state')!==state||!url.searchParams.get('code'))return failure();
     try{
-      const token=await fetch(issuer+'/oauth/token',{method:'POST',redirect:'error',body:new URLSearchParams({grant_type:'authorization_code',client_id:env.AUTH0_CLIENT_ID,client_secret:env.AUTH0_CLIENT_SECRET,redirect_uri:url.origin+callback,code:url.searchParams.get('code'),code_verifier:verifier})});
+      const token=await fetch(issuer+'/oauth/token',{method:'POST',redirect:'error',body:new URLSearchParams({grant_type:'authorization_code',client_id:env.AUTH0_CLIENT_ID,redirect_uri:url.origin+callback,code:url.searchParams.get('code'),code_verifier:verifier})});
       if(!token.ok)return failure();
       const {access_token:access}=await token.json();if(!access)return failure();
       const info=await fetch(issuer+'/userinfo',{redirect:'error',headers:{Authorization:'Bearer '+access}});

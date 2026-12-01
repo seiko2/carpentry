@@ -32,8 +32,8 @@ The hosted application uses a Worker, a D1 SQL database and a private R2 bucket 
 
 ## Customer sign-in
 
-The hosted customer account page is /account/. ChatGPT uses the hosting service identity. Google, email and X use an Auth0 Regular Web Application with Authorization Code and PKCE. A customer session never grants office permissions. Guest shopping remains available.
+The hosted customer account page is /account/. ChatGPT uses the hosting service identity. Google, email and X use an Auth0 public Single Page Application with Authorization Code and PKCE. A customer session never grants office permissions. Guest shopping remains available.
 
-In Auth0, enable your Google, database (email/password), and X/Twitter connections on the application. Register the exact workshop URL ending in /api/customer/callback as an Allowed Callback URL. Configure production Google and X credentials in their Auth0 connections, and configure an email sender for verification and password resets. In the host environment set AUTH0_DOMAIN (hostname only), AUTH0_CLIENT_ID, AUTH0_CLIENT_SECRET (secret), and AUTH0_CONNECTION_GOOGLE, AUTH0_CONNECTION_EMAIL and AUTH0_CONNECTION_TWITTER to the enabled connection names. Redeploy the environment. Any unconfigured provider is marked as awaiting setup.
+In Auth0, enable your Google, database (email/password), and X/Twitter connections on the application. Register the exact workshop URL ending in /api/customer/callback as an Allowed Callback URL. Configure production Google and X credentials in their Auth0 connections, and configure an email sender for verification and password resets. In the host environment set AUTH0_DOMAIN (hostname only), AUTH0_CLIENT_ID, and AUTH0_CONNECTION_GOOGLE, AUTH0_CONNECTION_EMAIL and AUTH0_CONNECTION_TWITTER to the enabled connection names. Redeploy the environment. Any unconfigured provider is marked as awaiting setup.
 
 The host's site audience controls access before the account page loads. Public storefront access is needed for customers who wish to enter without first authenticating to ChatGPT.
