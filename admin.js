@@ -1,4 +1,4 @@
-// Dispatch only after the worker validates Seiko session, password rotation and request origin.
+// Dispatch only after the worker validates Seiko     session, password rotation and request origin.
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control':'no-store'}});
 const reject = message => { throw new InputError(message); };
 class InputError extends Error {}
