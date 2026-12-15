@@ -958,7 +958,7 @@ async function refresh() {
           showStatus('', 'info', 'Opening Google sign-in…');
           const { user: fbUser } = await signInWithGoogle();
           if (fbUser) {
-            window.location.href = '/?status=signed_in';
+            window.location.href = '/account/';
             return;
           }
         } catch {
@@ -1179,7 +1179,7 @@ signinForm.onsubmit = async e => {
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json.error || 'Sign in failed.');
     await claimLocalRefs();
-    window.location.href = '/?status=signed_in';
+    window.location.href = '/account/';
   } catch (err) {
     errBox.textContent = err.message;
   }
@@ -1200,7 +1200,7 @@ signupForm.onsubmit = async e => {
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json.error || 'Account creation failed.');
     await claimLocalRefs();
-    window.location.href = '/?status=signed_in';
+    window.location.href = '/account/';
   } catch (err) {
     errBox.textContent = err.message;
   }
