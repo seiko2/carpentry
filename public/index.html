@@ -1,48 +1,595 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Explore hardwood furniture, cabinetry and architectural woodwork from David Shisha's DVD Furniture Workshop in Uganda.">
-  <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#27271f">
-  <title>DVD Furniture Workshop | Furniture by David Shisha</title>
-  <link rel="icon" href="/assets/logo.webp"><link rel="stylesheet" href="/store.css"><script defer src="/store.js"></script>
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1f513b">
+  <title>DVD Furniture Workshop | Hardwood Furniture by David Shisha</title>
+  <link rel="icon" href="/assets/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/store.css">
+  <script defer src="/store.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="site-header">
   <div class="bar">
-    <a href="/" class="brand"><img src="/assets/logo.webp" alt="" width="48" height="48"><span>DVD Furniture<small>Workshop</small></span></a>
-    <nav aria-label="Main navigation"><a href="#collection">Collection</a><a href="#workshop">The workshop</a><a href="#design">Custom design</a><a href="/account/">Customer account</a></nav>
-    <button id="open-cart" class="cart-trigger" type="button"><svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16l1.5 15h-19L4 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg> Cart <span id="cart-count">0</span></button>
+    <a href="/" class="brand">
+      <img src="/assets/logo.webp" alt="" width="40" height="40">
+      <span>DVD Furniture</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#collection">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Collection</span>
+      </a>
+      <a href="#workshop">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Craft &amp; Timber</span>
+      </a>
+      <a href="#design">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+        <span>Custom Studio</span>
+      </a>
+      <a href="/account/" id="nav-account-link" class="header-account-link">
+        <img id="nav-account-avatar" class="nav-avatar-img" alt="" hidden>
+        <svg id="nav-account-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        <span id="nav-account-text">Account</span>
+      </a>
+    </nav>
+    <button id="open-cart" class="cart-trigger" type="button" aria-label="Open shopping cart">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Cart</span>
+      <span id="cart-count" class="cart-badge">0</span>
+    </button>
   </div>
 </header>
+
 <main id="main">
   <section class="hero" aria-labelledby="intro-title">
-    <div class="hero-photo"><img id="hero-image" src="/assets/dining.webp" alt="Live-edge hardwood dining table beneath a timber pendant" fetchpriority="high"></div>
-    <div class="hero-copy"><p class="overline"><span></span> DVD Furniture Workshop</p>
-      <h1 id="intro-title">Made to last.<br><em>Kept for<br>generations.</em></h1>
-      <p>Hardwood furniture, cabinetry and doors, made by hand by David Shisha.</p>
-      <a class="button cream" href="#collection">Explore the collection</a>
+    <div class="hero-photo">
+      <img id="hero-image" src="/assets/dining.webp" alt="Live-edge hardwood dining table beneath a timber pendant" fetchpriority="high" referrerpolicy="no-referrer">
     </div>
-    <div class="hero-control"><div><span id="photo-counter">01 / 04</span><strong id="photo-caption">Live-edge dining</strong></div><button type="button" id="prev-photo" aria-label="Previous workshop photo">‹</button><button type="button" id="next-photo" aria-label="Next workshop photo">›</button></div>
+    <div class="hero-copy">
+      <p class="overline"><span></span> DVD Furniture Workshop · Uganda</p>
+      <h1 id="intro-title">Made to last.<br><em>Kept for generations.</em></h1>
+      <p>Solid hardwood dining tables, fitted cabinetry, and architectural doors crafted by hand by master joiner David Shisha.</p>
+      <div class="hero-actions">
+        <a class="button cream" href="#collection">
+          <span>Explore the collection</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="button ghost-light" href="#design">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg>
+          <span>Dimension studio</span>
+        </a>
+        <button type="button" class="button ghost-light" id="hero-ai-btn">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Ask Workshop Guide</span>
+        </button>
+      </div>
+    </div>
+    <div class="hero-control">
+      <div>
+        <span id="photo-counter">01 / 04</span>
+        <strong id="photo-caption">Live-edge dining</strong>
+      </div>
+      <button type="button" id="prev-photo" aria-label="Previous workshop photo">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button type="button" id="next-photo" aria-label="Next workshop photo">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
   </section>
+
   <section class="section" id="collection">
-    <p class="overline dark"><span></span> Furniture &amp; interiors</p><h2>The collection</h2>
+    <div class="section-head reveal-up">
+      <div>
+        <p class="overline dark"><span></span> Furniture &amp; interiors</p>
+        <h2>The collection</h2>
+      </div>
+      <div class="collection-tools">
+        <label class="search-field">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" type="search" placeholder="Search tables, doors, cabinetry…" aria-label="Search furniture collection">
+        </label>
+        <select id="sort-select" aria-label="Sort collection">
+          <option value="featured">Featured order</option>
+          <option value="price-asc">Price: Low to high</option>
+          <option value="price-desc">Price: High to low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+        <button type="button" id="open-track" class="button secondary-btn track-trigger">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Track order</span>
+        </button>
+      </div>
+    </div>
     <div id="filters" class="filters" aria-label="Filter products by collection"></div>
-    <div id="products" class="product-grid" aria-live="polite"><p>Loading the collection…</p></div>
+    <div id="products" class="product-grid" aria-live="polite">
+      <p>Loading the collection…</p>
+    </div>
   </section>
-  <section id="workshop" class="maker section">
-    <img src="/assets/potrait.webp" width="420" height="440" alt="David Shisha of DVD Furniture Workshop" loading="lazy">
-    <div><p class="overline dark"><span></span> The workshop</p><h2>Meet David Shisha</h2><p>David makes solid hardwood furniture, cabinetry and interior doors. His work ranges from a single dining table to fitted pieces that shape an entire room.</p><a href="#design" class="text-link">Discuss your piece</a></div>
+
+  <section id="workshop" class="maker-band">
+    <div class="maker section">
+      <div class="maker-media reveal-up">
+        <img src="/assets/potrait.webp" width="420" height="440" alt="David Shisha of DVD Furniture Workshop" loading="lazy" referrerpolicy="no-referrer">
+      </div>
+      <div class="maker-copy reveal-up">
+        <p class="overline dark"><span></span> The workshop</p>
+        <h2>Meet David Shisha</h2>
+        <p>David builds heirloom hardwood furniture, fitted wardrobes, and solid timber doors across Uganda. Every piece starts with kiln-seasoned timber, traditional mortise-and-tenon joinery, and hand-rubbed finishes.</p>
+        <div class="craft-tabs" role="tablist" aria-label="Workshop standards">
+          <button type="button" class="craft-tab" role="tab" aria-selected="true" data-craft="joinery">Joinery</button>
+          <button type="button" class="craft-tab" role="tab" aria-selected="false" data-craft="timber">Timber</button>
+          <button type="button" class="craft-tab" role="tab" aria-selected="false" data-craft="finish">Finishes</button>
+          <button type="button" class="craft-tab" role="tab" aria-selected="false" data-craft="fitting">Site fitting</button>
+        </div>
+        <div id="craft-detail" class="craft-detail">
+          <strong>Traditional mortise, tenon &amp; dovetail joints</strong>
+          <p>Structural frames are locked with pegged hardwood tenons and dovetailed drawer boxes rather than brittle shortcuts, ensuring seasonal stability for decades.</p>
+        </div>
+        <a href="#design" class="text-link">Configure a custom piece</a>
+      </div>
+    </div>
   </section>
+
+  <section class="section testimonials-section" id="reviews" aria-label="Customer testimonials and verified feedback">
+    <div class="section-head reveal-up">
+      <div>
+        <p class="overline dark"><span></span> Client feedback</p>
+        <h2>Trusted by homes &amp; offices across Uganda</h2>
+      </div>
+      <div class="testimonials-nav-hint">
+        <span>Hover or tap card to pause</span>
+      </div>
+    </div>
+    <div class="testimonials-slider-wrap" tabindex="0" role="region" aria-label="Client reviews carousel sliding right to left">
+      <div class="testimonials-track">
+        <!-- Set 1 -->
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote-text">“Our live-edge Mvule dining table is breathtaking. David delivered it right to our home in Kololo and assembled it with absolute care.”</p>
+          <div class="client-info">
+            <strong>Dr. Sarah Namukasa</strong>
+            <span>Kololo, Kampala · 8-Seater Dining Table</span>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote-text">“The fitted wardrobe and hallway media wall fit our apartment perfectly. The timber grain and hand-rubbed finish are world class.”</p>
+          <div class="client-info">
+            <strong>Mark &amp; Brenda Oumo</strong>
+            <span>Ntinda, Kampala · Fitted Cabinetry</span>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote-text">“Ordering with MTN MoMo and tracking our delivery online was seamless. DVD Furniture Workshop is truly unmatched in craftsmanship.”</p>
+          <div class="client-info">
+            <strong>Eng. Ronald Kigozi</strong>
+            <span>Entebbe · Solid Entrance Doors</span>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote-text">“Our boardroom conference table crafted from seasoned Elgon Teak gives our office authentic prestige. Delivered on schedule with invoice.”</p>
+          <div class="client-info">
+            <strong>Grace Akello</strong>
+            <span>Nakasero, Kampala · Commercial Conference Table</span>
+          </div>
+        </article>
+
+        <!-- Set 2 (Seamless loop duplicates) -->
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">“Our live-edge Mvule dining table is breathtaking. David delivered it right to our home in Kololo and assembled it with absolute care.”</p>
+          <div class="client-info">
+            <strong>Dr. Sarah Namukasa</strong>
+            <span>Kololo, Kampala · 8-Seater Dining Table</span>
+          </div>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">“The fitted wardrobe and hallway media wall fit our apartment perfectly. The timber grain and hand-rubbed finish are world class.”</p>
+          <div class="client-info">
+            <strong>Mark &amp; Brenda Oumo</strong>
+            <span>Ntinda, Kampala · Fitted Cabinetry</span>
+          </div>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">“Ordering with MTN MoMo and tracking our delivery online was seamless. DVD Furniture Workshop is truly unmatched in craftsmanship.”</p>
+          <div class="client-info">
+            <strong>Eng. Ronald Kigozi</strong>
+            <span>Entebbe · Solid Entrance Doors</span>
+          </div>
+        </article>
+        <article class="testimonial-card" aria-hidden="true">
+          <div class="stars">★★★★★</div>
+          <p class="quote-text">“Our boardroom conference table crafted from seasoned Elgon Teak gives our office authentic prestige. Delivered on schedule with invoice.”</p>
+          <div class="client-info">
+            <strong>Grace Akello</strong>
+            <span>Nakasero, Kampala · Commercial Conference Table</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section design" id="design">
-    <div><p class="overline dark"><span></span> Custom woodwork</p><h2>Design &amp; price<br><em>your piece.</em></h2><p>Tell David what you have in mind. Include the dimensions, material and finish, and attach a sketch or photo if you have one.</p></div>
-    <form id="design-form"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label><label>Describe your piece<textarea name="description" rows="4" maxlength="3000" required></textarea></label><label>Upload your design <small>Optional · JPG, PNG or PDF · up to 4 MiB</small><input name="file" type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf"></label><div id="quote-result" role="status"></div><button class="button primary">Request a quote</button></form>
+    <div class="design-studio reveal-up">
+      <p class="overline dark"><span></span> Interactive woodworking studio</p>
+      <h2>Design &amp; price <em>your piece.</em></h2>
+      <p class="lead">Dial in dimensions below or let our AI carpentry planner turn your room idea into workshop-ready specs.</p>
+
+      <div class="ai-brief-box">
+        <label>
+          <span>AI Carpentry Brief Planner <small>Describe your room or upload a photo/sketch for workshop specs</small></span>
+          <div class="ai-brief-row">
+            <input id="ai-idea-input" type="text" maxlength="500" placeholder="e.g. Dining table for 8 in Kampala, warm Mvule, rounded edges">
+            <button type="button" id="ai-refine-btn" class="button primary">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span>Refine with AI</span>
+            </button>
+          </div>
+        </label>
+        <div class="ai-photo-bar">
+          <label class="ai-photo-trigger">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>Attach room photo or sketch (optional)</span>
+            <input id="ai-room-photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </label>
+          <span id="ai-photo-name" class="ai-photo-name"></span>
+          <button type="button" id="ai-photo-clear" class="ai-photo-clear" hidden>Remove</button>
+        </div>
+        <div id="ai-brief-status" role="status"></div>
+      </div>
+
+      <div id="ai-visual-stage" class="ai-visual-stage" hidden>
+        <div class="ai-visual-head">
+          <div>
+            <span class="ai-visual-kicker" id="ai-visual-meta">Studio Concept Preview</span>
+            <h3 id="ai-visual-title">Custom Hardwood Piece</h3>
+          </div>
+          <div class="ai-stage-controls">
+            <div class="ai-view-tabs" role="tablist" aria-label="Lighting mood">
+              <button type="button" class="ai-mood-tab" data-mood="warm_sunlit" aria-pressed="true">Sunlit</button>
+              <button type="button" class="ai-mood-tab" data-mood="evening_gallery" aria-pressed="false">Gallery</button>
+              <button type="button" class="ai-mood-tab" data-mood="bright_studio" aria-pressed="false">Studio</button>
+            </div>
+            <div class="ai-view-tabs" role="tablist" aria-label="Product visual angle">
+              <button type="button" class="ai-view-tab" role="tab" aria-selected="true" data-view="studio">3D Studio</button>
+              <button type="button" class="ai-view-tab" role="tab" aria-selected="false" data-view="elevation">Elevation</button>
+            </div>
+          </div>
+        </div>
+        <div class="ai-visual-frame">
+          <canvas id="ai-concept-canvas" width="1200" height="750" aria-label="AI-generated carpentry product visual"></canvas>
+        </div>
+        <p id="ai-visual-caption" class="ai-visual-caption"></p>
+        <div id="ai-spec-breakdown" class="ai-spec-breakdown" hidden></div>
+        <div class="ai-visual-actions">
+          <button type="button" id="ai-attach-visual" class="button primary">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            <span>Attach visual to quote</span>
+          </button>
+          <button type="button" id="ai-download-visual" class="button secondary-btn">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Download PNG</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="configurator" aria-label="Custom woodwork dimension and timber configurator">
+        <div class="config-grid">
+          <label>
+            Piece type
+            <select id="cfg-type">
+              <option value="table">Dining / Conference Table</option>
+              <option value="wardrobe">Fitted Wardrobe / Cabinetry</option>
+              <option value="door">Carved Entrance Door</option>
+              <option value="shelving">Media Wall / Shelving</option>
+            </select>
+          </label>
+          <label>
+            Timber species
+            <select id="cfg-timber">
+              <option value="mvule">Mvule (East African Iroko)</option>
+              <option value="mahogany">Ugandan Mahogany</option>
+              <option value="teak">Elgon Teak</option>
+              <option value="oak">White Oak</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="timber-swatches" id="timber-swatches" role="radiogroup" aria-label="Quick timber species selector"></div>
+
+        <div class="dims-grid">
+          <label>
+            <span>Length / Width <small class="mono" id="lbl-len">220 cm</small></span>
+            <input id="cfg-len" type="range" min="60" max="420" step="5" value="220">
+          </label>
+          <label>
+            <span>Depth / Thickness <small class="mono" id="lbl-dep">100 cm</small></span>
+            <input id="cfg-dep" type="range" min="4" max="150" step="2" value="100">
+          </label>
+          <label>
+            <span>Height <small class="mono" id="lbl-hei">76 cm</small></span>
+            <input id="cfg-hei" type="range" min="45" max="300" step="5" value="76">
+          </label>
+        </div>
+
+        <div class="blueprint-box">
+          <svg id="blueprint-svg" viewBox="0 0 360 170" role="img" aria-label="Scaled carpentry dimension preview"></svg>
+          <div class="blueprint-stats">
+            <div>
+              <span>Footprint / Face</span>
+              <strong id="bp-area" class="mono">2.20 m²</strong>
+            </div>
+            <div>
+              <span>Timber grade</span>
+              <strong id="bp-timber">Mvule Hardwood</strong>
+            </div>
+            <div>
+              <span>Guide estimate</span>
+              <strong id="bp-estimate" class="mono">UGX 3.2M – 4.4M</strong>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="apply-specs" class="button secondary-btn">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>Use these specs in my quote request</span>
+        </button>
+      </div>
+    </div>
+
+    <form id="design-form" class="quote-card reveal-up">
+      <div class="quote-card-head">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <div>
+          <h3>Request a workshop quote</h3>
+          <p>Attach a floor plan, inspiration photo, or hand sketch if you have one.</p>
+        </div>
+      </div>
+      <label>Your name<input name="name" autocomplete="name" maxlength="100" required placeholder="e.g. Sarah Namukasa"></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required placeholder="+256 7XX XXX XXX"></label>
+      <label>Describe your piece<textarea name="description" rows="4" maxlength="3000" required placeholder="Dimensions, preferred timber, seating capacity, or room details…"></textarea></label>
+      <label class="file-drop">
+        <span>Upload your design <small>Optional · JPG, PNG or PDF · up to 4 MiB</small></span>
+        <input name="file" type="file" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf">
+      </label>
+      <div id="quote-result" role="status"></div>
+      <button class="button primary" type="submit">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        <span>Request a quote</span>
+      </button>
+    </form>
   </section>
 </main>
-<footer><div><strong>DVD Furniture Workshop</strong><span>Furniture by David Shisha</span></div><a href="tel:+256778676138">+256 778 676 138</a><a href="/account/">Customer account</a><a href="/admin">Admin sign in</a></footer>
-<dialog id="product-dialog"><div class="dialog-head"><p class="overline dark">The collection</p><button type="button" data-close aria-label="Close product details">×</button></div><div id="detail"></div></dialog>
-<dialog id="cart-dialog" class="drawer"><div class="dialog-head"><h2>Your cart</h2><button type="button" data-close aria-label="Close cart">×</button></div><div id="cart-content"></div></dialog>
-<dialog id="status-dialog"><div class="dialog-head"><h2>Your quote</h2><button type="button" data-close aria-label="Close quote details">×</button></div><div id="status-content"></div></dialog>
+
+<footer class="site-footer" id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top reveal-up">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="/assets/logo.webp" alt="" width="40" height="40">
+          <div>
+            <strong>DVD Furniture Workshop</strong>
+            <span>Handcrafted hardwood furniture &amp; architectural joinery by David Shisha · Uganda</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+256778676138">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+256 778 676 138</span>
+        </a>
+        <a href="/account/">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+          <span>Customer account</span>
+        </a>
+        <a href="/admin">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Workshop office</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-payments reveal-up" aria-label="Accepted payment methods in Uganda">
+      <p class="footer-pay-heading">Accepted payments across Uganda</p>
+      <div class="footer-pay-strip">
+        <div class="footer-pay-badge" style="--i:0" title="MTN Mobile Money (MoMo)">
+          <span class="pay-emblem brand-logo mtn">
+            <img src="/assets/aistudio/image_a9da3535.png" alt="MTN MoMo" referrerpolicy="no-referrer" loading="lazy">
+          </span>
+          <span><strong>MTN MoMo</strong><small>077 / 078</small></span>
+        </div>
+        <div class="footer-pay-badge" style="--i:1" title="Airtel Money Uganda">
+          <span class="pay-emblem brand-logo airtel">
+            <img src="/assets/aistudio/image_ef46c855.png" alt="Airtel Money" referrerpolicy="no-referrer" loading="lazy">
+          </span>
+          <span><strong>Airtel Money</strong><small>070 / 075</small></span>
+        </div>
+        <div class="footer-pay-badge" style="--i:2" title="Visa and Mastercard">
+          <span class="pay-emblem visa" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/><circle cx="16.5" cy="15" r="1.5"/></svg>
+          </span>
+          <span><strong>Visa · Mastercard</strong><small>Debit &amp; Credit</small></span>
+        </div>
+        <div class="footer-pay-badge" style="--i:3" title="Ugandan Bank Transfer EFT / RTGS">
+          <span class="pay-emblem bank" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M10 10v11"/><path d="M14 10v11"/><path d="M18 10v11"/></svg>
+          </span>
+          <span><strong>Bank Transfer</strong><small>Stanbic · Equity</small></span>
+        </div>
+        <div class="footer-pay-badge" style="--i:4" title="FlexiPay, Pesapal and PayWay">
+          <span class="pay-emblem flexipay" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          </span>
+          <span><strong>FlexiPay · Pesapal</strong><small>PayWay &amp; QR</small></span>
+        </div>
+        <div class="footer-pay-badge" style="--i:5" title="Cash on delivery or workshop pickup">
+          <span class="pay-emblem cash" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01"/><path d="M18 12h.01"/></svg>
+          </span>
+          <span><strong>Cash UGX</strong><small>Pickup &amp; Delivery</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom reveal-up">
+      <span>Kiln-seasoned Mvule, Mahogany, Elgon Teak &amp; White Oak · Built to order in Uganda</span>
+      <a class="footer-top-link" href="#main">
+        <span>Back to top</span>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="open-assistant" class="assistant-fab" aria-label="Open AI Workshop Guide">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <span>Workshop Guide</span>
+</button>
+
+<dialog id="product-dialog">
+  <div class="dialog-head">
+    <p class="overline dark"><span></span> Piece specifications</p>
+    <button type="button" data-close aria-label="Close product details">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="detail"></div>
+</dialog>
+
+<dialog id="cart-dialog" class="drawer">
+  <div class="dialog-head">
+    <div class="drawer-title">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <h2>Your cart</h2>
+    </div>
+    <button type="button" data-close aria-label="Close cart">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-content"></div>
+</dialog>
+
+<dialog id="assistant-dialog" class="drawer assistant-drawer">
+  <div class="dialog-head">
+    <div class="drawer-title">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div>
+        <h2>Workshop Guide</h2>
+        <p class="assistant-sub">Bespoke carpentry, live search &amp; Uganda delivery routes</p>
+      </div>
+    </div>
+    <button type="button" data-close aria-label="Close Workshop Guide">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div class="assistant-modes" role="tablist" aria-label="Workshop Guide mode">
+    <button type="button" class="ai-mode-btn" role="tab" aria-selected="true" data-aimode="workshop">Workshop &amp; Quote</button>
+    <button type="button" class="ai-mode-btn" role="tab" aria-selected="false" data-aimode="search">Live Search</button>
+    <button type="button" class="ai-mode-btn" role="tab" aria-selected="false" data-aimode="maps">Delivery &amp; Map</button>
+  </div>
+  <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+  <div id="assistant-prompts" class="assistant-prompts"></div>
+  <form id="assistant-form" class="assistant-form">
+    <input id="assistant-input" type="text" maxlength="1000" placeholder="Ask about hardwood, table size, or payments…" required>
+    <button type="submit" class="button primary" aria-label="Send message">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      <span>Send</span>
+    </button>
+  </form>
+</dialog>
+
+<dialog id="track-dialog">
+  <div class="dialog-head">
+    <div class="drawer-title">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+      <h2>Track your order</h2>
+    </div>
+    <button type="button" data-close aria-label="Close order tracker">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <p class="track-intro">Enter your workshop order reference and the phone number used at checkout to check payment balance and fulfilment status.</p>
+  <form id="track-form" class="track-form">
+    <div class="track-inputs">
+      <label>Order reference<input name="reference" maxlength="40" required placeholder="e.g. DVD-8F29A10B4C"></label>
+      <label>Phone number<input name="phone" type="tel" maxlength="40" required placeholder="077X XXX XXX"></label>
+    </div>
+    <button type="submit" class="button primary">Check order status</button>
+  </form>
+  <div id="track-result" class="track-result" aria-live="polite"></div>
+</dialog>
+
+<dialog id="status-dialog">
+  <div class="dialog-head">
+    <h2>Your private quote</h2>
+    <button type="button" data-close aria-label="Close quote details">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="status-content"></div>
+</dialog>
+
+<dialog id="quote-account-dialog" aria-labelledby="qa-dialog-title">
+  <div class="dialog-head">
+    <div class="drawer-title">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+      <h2 id="qa-dialog-title">Save your workshop activity?</h2>
+    </div>
+    <button type="button" data-close aria-label="Close account prompt">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <p class="qa-intro">Create an optional workshop account so your custom quote, Order ID, status updates, and replies are saved in your client dashboard — or skip to send your quotation directly on WhatsApp.</p>
+
+  <div class="qa-tabs" role="tablist" aria-label="Optional workshop account">
+    <button type="button" class="qa-tab" role="tab" aria-selected="true" data-qatab="signup">Create optional account</button>
+    <button type="button" class="qa-tab" role="tab" aria-selected="false" data-qatab="signin">Already have an account</button>
+  </div>
+
+  <form id="quote-quick-signup" class="qa-form">
+    <div class="qa-two-col">
+      <label>Full name<input type="text" name="name" autocomplete="name" required placeholder="Sarah Namukasa"></label>
+      <label>WhatsApp phone<input type="tel" name="whatsapp" autocomplete="tel" required placeholder="+256 7XX XXX XXX"></label>
+    </div>
+    <div class="qa-two-col">
+      <label>Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Delivery city / area<input type="text" name="location" autocomplete="address-level2" required placeholder="Kololo, Kampala"></label>
+    </div>
+    <label>Create password (min 8 chars)<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="••••••••"></label>
+    <div id="qa-signup-error" class="notice error" role="alert" hidden></div>
+    <button type="submit" class="button primary full-width-btn">Create account &amp; submit quote</button>
+  </form>
+
+  <form id="quote-quick-signin" class="qa-form" hidden>
+    <label>Email address<input type="email" name="username" autocomplete="email" required placeholder="you@example.com"></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="••••••••"></label>
+    <div id="qa-signin-error" class="notice error" role="alert" hidden></div>
+    <button type="submit" class="button primary full-width-btn">Sign in &amp; submit quote</button>
+  </form>
+
+  <div class="qa-skip-box">
+    <p>Prefer not to create an account right now?</p>
+    <button type="button" id="quote-skip-wa-btn" class="button whatsapp-btn full-width-btn">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+      <span>Skip account &amp; direct quotation to WhatsApp</span>
+    </button>
+  </div>
+</dialog>
+
 <p id="toast" class="toast" role="status"></p>
-</body></html>
+</body>
+</html>

@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile containing identity, contact details, and custom avatar",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique user ID matching authentication UID"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Customer contact email"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Full customer name"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "WhatsApp contact number"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Delivery address or city in Uganda"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 150000,
+          "description": "Optimized base64 avatar data URI or image URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp of account creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of last profile update"
+        }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "Shortlisted furniture design item in customer wishlist",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Furniture product identifier"
+        },
+        "savedAt": {
+          "type": "string",
+          "description": "Timestamp when piece was shortlisted"
+        }
+      },
+      "required": ["productId"]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Customer order and quote tracking record synced across devices",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Workshop order reference (DVD-...)"
+        },
+        "quoteRef": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Optional custom quote reference (Q-...)"
+        },
+        "orderId": {
+          "type": "integer",
+          "description": "Numeric workshop order row ID"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Order or quote lifecycle status"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Summary of the commissioned piece or order items"
+        },
+        "total": {
+          "type": "integer",
+          "description": "Total order value in UGX"
+        },
+        "paid": {
+          "type": "integer",
+          "description": "Amount paid in UGX"
+        },
+        "fulfilment": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Fulfilment mode"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last sync"
+        },
+        "adminReply": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Latest workshop reply message on the order or quote"
+        },
+        "adminReplyAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp of latest workshop reply"
+        }
+      },
+      "required": ["orderRef", "status"]
+    },
+    "CustomerNotification": {
+      "title": "CustomerNotification",
+      "description": "Real-time notification for order status changes and workshop admin replies",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Unique notification ID"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Notification kind: status_change or admin_reply"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Notification headline"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Detailed notification body"
+        },
+        "orderRef": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Related order reference (DVD-...)"
+        },
+        "quoteRef": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Related quote reference (Q-...)"
+        },
+        "orderId": {
+          "type": "integer",
+          "description": "Related numeric order ID"
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the customer has dismissed/read the notification"
+        },
+        "createdAt": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp of notification creation"
+        }
+      },
+      "required": ["id", "kind", "title", "message", "read"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profile documents strictly isolated by user ID"
+    },
+    "/users/{userId}/savedItems/{itemId}": {
+      "schema": "SavedItem",
+      "description": "Customer shortlisted furniture items"
+    },
+    "/users/{userId}/orders/{orderDocId}": {
+      "schema": "CustomerOrder",
+      "description": "Customer commissioned quotes and orders mirrored for cross-device tracking"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": "CustomerNotification",
+      "description": "Customer real-time order status and workshop reply notifications"
+    }
+  }
+}

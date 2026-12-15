@@ -1,0 +1,8 @@
+{
+  "name": "DVD Furniture Workshop",
+  "description": "Hardwood furniture, architectural joinery, AI workshop assistant, Ugandan mobile money & card checkout, and workshop office by David Shisha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

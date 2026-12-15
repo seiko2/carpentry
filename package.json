@@ -6,9 +6,15 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "dev": "node scripts/dev.mjs"
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "lint": "node --check worker.js ai.js shop.js admin.js auth.js customer.js gmail.js scripts/dev.mjs scripts/build.mjs public/store.js public/account/account.js public/account/firebase.js public/admin/office.js public/admin/gmail-client.js"
   },
   "engines": {
     "node": ">=22.13"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "firebase": "^13.5.1"
   }
 }

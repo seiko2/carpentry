@@ -1,2 +1,383 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Customer account · DVD Furniture Workshop</title><link rel="stylesheet" href="/store.css"><link rel="stylesheet" href="/account/account.css"><script defer src="/account/account.js"></script></head>
-<body><main class="account"><a href="/">DVD Furniture Workshop</a><h1>Customer account</h1><p id="status" role="status">Loading sign-in options…</p><div id="options" hidden><a data-provider="google">Continue with Google</a><a data-provider="email">Continue with email</a><a data-provider="twitter">Continue with X (Twitter)</a><a href="/api/customer/chatgpt">Continue with ChatGPT</a></div><button class="button primary" id="logout" hidden>Sign out of the workshop</button><p><a href="/">Return to the shop</a></p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Customer Account &amp; Dashboard · DVD Furniture Workshop</title>
+  <link rel="icon" href="/assets/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/store.css">
+  <link rel="stylesheet" href="/account/account.css">
+  <script type="module" src="/account/account.js"></script>
+</head>
+<body class="account-page">
+  <header class="site-header">
+    <div class="bar">
+      <a href="/" class="brand">
+        <img src="/assets/logo.webp" alt="" width="38" height="38">
+        <span>DVD Furniture</span>
+      </a>
+      <nav aria-label="Account navigation">
+        <a href="/#collection">Collection</a>
+        <a href="/#workshop">Craft &amp; Timber</a>
+        <a href="/#design">Custom Studio</a>
+      </nav>
+      <a class="cart-trigger" href="/?status=signed_in">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        <span>Back to shop</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="account-shell" id="account-shell">
+    <section class="account-visual" id="account-visual" aria-label="Workshop craftsmanship">
+      <img src="/assets/carbins.webp" alt="Fitted hardwood cabinetry crafted by DVD Furniture Workshop" referrerpolicy="no-referrer">
+      <div class="account-visual-copy">
+        <p class="overline"><span></span> Workshop Client Portal</p>
+        <h2>Commissioned timberwork, tailored to your home.</h2>
+        <ul class="benefit-list">
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Verified workshop identity &amp; saved shortlist</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/></svg>
+            <span>Track bespoke dimensions, Order IDs, quotes &amp; references live</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+            <span>Seamless payments via MTN MoMo, Airtel Money &amp; Bank</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="account-card" aria-labelledby="account-heading">
+      <div class="account-card-top" id="logged-out-head">
+        <span class="account-icon-wrap" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        </span>
+        <div>
+          <h1 id="account-heading">Customer account</h1>
+          <p class="account-subtitle" id="account-subtitle">Sign in or create your workshop profile</p>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner" role="status">
+        <span id="status-icon" aria-hidden="true"></span>
+        <span id="status">Loading sign-in options…</span>
+      </div>
+
+      <!-- Sign In & Auth Form (shown when logged out) -->
+      <div id="options" class="provider-list" hidden>
+        <div class="account-tabs" role="tablist">
+          <button type="button" class="account-tab" role="tab" aria-selected="true" data-tab="signin">Sign In</button>
+          <button type="button" class="account-tab" role="tab" aria-selected="false" data-tab="signup">Create Account</button>
+        </div>
+
+        <form id="signin-form" class="local-auth-form">
+          <label>Email address<input type="email" name="username" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="••••••••"></label>
+          <div id="signin-error" class="errors" role="alert"></div>
+          <button type="submit" class="button primary full-btn">Sign in to workshop</button>
+        </form>
+
+        <form id="signup-form" class="local-auth-form" hidden>
+          <label>Full name<input type="text" name="name" autocomplete="name" required placeholder="Sarah Namukasa"></label>
+          <label>Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Delivery location<input type="text" name="location" autocomplete="address-level2" required placeholder="Kololo, Kampala"></label>
+          <label>WhatsApp phone number<input type="tel" name="whatsapp" autocomplete="tel" required placeholder="+256 7XX XXX XXX"></label>
+          <label>Password (min 8 chars)<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="••••••••"></label>
+          <div id="signup-error" class="errors" role="alert"></div>
+          <button type="submit" class="button primary full-btn">Create account &amp; sign in</button>
+        </form>
+
+        <div class="auth-divider"><span>or continue with</span></div>
+
+        <a data-provider="google" class="provider-btn">
+          <span class="provider-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.23 1.16-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.02 14.01a7.2 7.2 0 0 1 0-4.02V6.85H1.01a11.98 11.98 0 0 0 0 10.3l4.01-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.85c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.07 1.19 15.29 0 12 0 7.24 0 3.05 2.8 1.01 6.85l4.01 3.14c.98-2.95 3.73-5.14 6.98-5.14Z"/>
+            </svg>
+          </span>
+          <span class="provider-label">Continue with Google</span>
+          <span class="provider-meta" data-meta></span>
+        </a>
+      </div>
+
+      <!-- Full Client Account Portal with Sidebar Menu (shown when logged in) -->
+      <div id="dashboard-view" class="client-portal" hidden>
+        <aside class="portal-sidebar" aria-label="Client account menu">
+          <div class="dash-profile-header">
+            <div class="dash-avatar-hub" id="avatar-hub" title="Click to change your profile picture" tabindex="0" role="button" aria-label="Change profile picture">
+              <span class="dash-avatar-initials" id="avatar-initials">U</span>
+              <img id="avatar-img" alt="Profile avatar" hidden>
+              <div class="dash-avatar-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <span>Change</span>
+              </div>
+            </div>
+            <div class="dash-profile-meta">
+              <strong id="dash-client-name">Workshop Client</strong>
+              <p id="dash-client-email">client@example.com</p>
+              <div class="dash-avatar-actions">
+                <button type="button" class="dash-avatar-upload-btn" id="upload-avatar-trigger">
+                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  <span>Upload photo</span>
+                </button>
+                <button type="button" class="dash-avatar-remove-btn" id="remove-avatar-btn" hidden>Remove</button>
+                <input type="file" id="avatar-file-input" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+            </div>
+          </div>
+
+          <nav class="portal-menu" role="tablist" aria-label="Client portal sections">
+            <button type="button" class="dash-tab" role="tab" aria-selected="true" data-dashtab="overview">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Dashboard</span>
+            </button>
+            <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dashtab="orders">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <span>Quotes &amp; Orders</span>
+              <span class="menu-count" id="dash-orders-count">0</span>
+            </button>
+            <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dashtab="wishlist">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span>Saved Designs</span>
+              <span class="menu-count" id="dash-wishlist-count">0</span>
+            </button>
+            <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dashtab="payment">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+              <span>Pay Workshop</span>
+            </button>
+            <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dashtab="profile">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+              <span>Account Settings</span>
+            </button>
+          </nav>
+
+          <button class="button secondary-btn portal-signout-btn" id="logout" hidden type="button">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span>Sign out</span>
+          </button>
+        </aside>
+
+        <div class="portal-workspace">
+          <!-- Real-Time Workshop Notification Banner -->
+          <section id="live-notification-banner" class="live-notif-banner" hidden aria-live="polite" aria-label="Workshop status updates and replies">
+            <div class="live-notif-top">
+              <div class="live-notif-badge-row">
+                <span class="live-pulse" aria-hidden="true"></span>
+                <span class="live-notif-kicker" id="live-notif-kicker">Live Workshop Update</span>
+                <span class="live-notif-count" id="live-notif-count">1 unread</span>
+              </div>
+              <div class="live-notif-head-actions">
+                <button type="button" class="live-notif-toggle" id="live-notif-expand" hidden>Show all</button>
+                <button type="button" class="live-notif-markall" id="live-notif-markall">Mark all read</button>
+              </div>
+            </div>
+            <div class="live-notif-body" id="live-notif-primary">
+              <div class="live-notif-copy">
+                <strong id="live-notif-title"></strong>
+                <p id="live-notif-message"></p>
+                <div class="live-notif-meta" id="live-notif-meta"></div>
+              </div>
+              <div class="live-notif-actions">
+                <button type="button" class="button primary sm" id="live-notif-view">View order</button>
+                <button type="button" class="button secondary-btn sm" id="live-notif-dismiss">Dismiss</button>
+              </div>
+            </div>
+            <ul class="live-notif-list" id="live-notif-list" hidden></ul>
+          </section>
+
+          <!-- 0. Dashboard Overview Panel -->
+          <div id="dash-panel-overview" class="dash-panel">
+            <div class="dash-panel-head">
+              <div>
+                <h3>Client Dashboard</h3>
+                <p class="dash-panel-desc">Track your bespoke carpentry requests, order IDs, payments, and shortlisted pieces in one place.</p>
+              </div>
+              <div class="dash-quick-links">
+                <a href="/#design" class="button primary sm">Request new quote</a>
+                <a href="/#collection" class="button secondary-btn sm">Browse shop</a>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="dash-kpi-grid">
+              <div class="kpi-card">
+                <span>Total Quotes &amp; Orders</span>
+                <strong id="kpi-total">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Pending / Quoted</span>
+                <strong id="kpi-pending">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Balance Due</span>
+                <strong id="kpi-balance">UGX 0</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Saved Designs</span>
+                <strong id="kpi-saved">0</strong>
+              </div>
+            </div>
+
+            <div class="dash-section-subhead">
+              <h4>Recent Quotes &amp; Orders</h4>
+              <button type="button" class="text-link" id="view-all-orders-btn">View all &amp; filter →</button>
+            </div>
+            <div id="dash-overview-recent" class="dash-list"></div>
+          </div>
+
+          <!-- 1. Quotes & Orders Panel -->
+          <div id="dash-panel-orders" class="dash-panel" hidden>
+            <div class="dash-panel-head">
+              <div>
+                <h3>Quotes &amp; Orders</h3>
+                <p class="dash-panel-desc">Every custom quote request is automatically registered with its Order ID and Order Reference, whether pending review or confirmed.</p>
+              </div>
+              <a href="/#design" class="button primary sm">New custom quote</a>
+            </div>
+            <div class="orders-filter-bar" role="group" aria-label="Filter quotes and orders">
+              <button type="button" class="filter-chip" aria-pressed="true" data-order-filter="all">All</button>
+              <button type="button" class="filter-chip" aria-pressed="false" data-order-filter="pending">Pending Review</button>
+              <button type="button" class="filter-chip" aria-pressed="false" data-order-filter="quoted">Quoted</button>
+              <button type="button" class="filter-chip" aria-pressed="false" data-order-filter="confirmed">Confirmed</button>
+              <button type="button" class="filter-chip" aria-pressed="false" data-order-filter="declined">Declined</button>
+            </div>
+            <div id="dash-orders-list" class="dash-list"></div>
+          </div>
+
+          <!-- 2. Saved Designs (Wishlist) Panel -->
+          <div id="dash-panel-wishlist" class="dash-panel" hidden>
+            <div class="dash-panel-head">
+              <div>
+                <h3>Saved Designs</h3>
+                <p class="dash-panel-desc">Handcrafted pieces shortlisted from the DVD Furniture collection.</p>
+              </div>
+              <a href="/#collection" class="button secondary-btn sm">Explore collection</a>
+            </div>
+            <div id="dash-wishlist-grid" class="dash-grid"></div>
+          </div>
+
+          <!-- 3. Workshop Payment Stations Panel -->
+          <div id="dash-panel-payment" class="dash-panel" hidden>
+            <div class="dash-panel-head">
+              <div>
+                <h3>Pay Workshop · Payment Stations</h3>
+                <p class="dash-panel-desc">Select your order reference and settle deposits or balances using our official Ugandan Mobile Money or bank stations.</p>
+              </div>
+            </div>
+            <div class="workshop-payment-guide">
+              <div class="pay-ref-selector">
+                <label>Active Order / Quote Reference
+                  <select id="pay-order-select">
+                    <option value="">Select an order or quote…</option>
+                  </select>
+                </label>
+                <div class="active-ref-display">
+                  <span>Use this payment reason / reference:</span>
+                  <div class="active-ref-chip">
+                    <strong id="user-active-ref" class="mono">DVD-...</strong>
+                    <button type="button" class="dash-copy-btn" id="copy-active-ref">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="payment-callout-card">
+                <div class="pay-number-row">
+                  <div class="pay-brand-badge mtn">
+                    <img src="/assets/aistudio/image_a9da3535.png" alt="MTN MoMo" loading="lazy">
+                    <div>
+                      <strong>MTN Mobile Money (MoMo Station)</strong>
+                      <span class="mono-num">+256 778 676 138</span>
+                      <small>Account: David Shisha / DVD Furniture Workshop</small>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-pay-btn" data-copy-text="+256778676138" aria-label="Copy MTN MoMo number">
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+
+                <div class="pay-number-row">
+                  <div class="pay-brand-badge airtel">
+                    <img src="/assets/aistudio/image_ef46c855.png" alt="Airtel Money" loading="lazy">
+                    <div>
+                      <strong>Airtel Money Uganda Station</strong>
+                      <span class="mono-num">+256 752 984 210</span>
+                      <small>Account: DVD Furniture Workshop</small>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-pay-btn" data-copy-text="+256752984210" aria-label="Copy Airtel Money number">
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+
+                <div class="pay-number-row">
+                  <div class="pay-brand-badge">
+                    <div class="pay-station-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M6 10v11"/><path d="M10 10v11"/><path d="M14 10v11"/><path d="M18 10v11"/></svg>
+                    </div>
+                    <div>
+                      <strong>Stanbic Bank · Equity · FlexiPay / Pesapal</strong>
+                      <span class="mono-num">Ref: DVD Furniture Workshop</span>
+                      <small>Call/WhatsApp +256 778 676 138 for direct EFT/RTGS or Visa payment link</small>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-pay-btn" data-copy-text="0778676138" aria-label="Copy workshop WhatsApp desk">
+                    <span>Copy Desk</span>
+                  </button>
+                </div>
+
+                <div class="payment-steps-box">
+                  <h4>How to pay with your Order Reference:</h4>
+                  <ol class="step-guide-list">
+                    <li>Dial <code>*165#</code> (MTN MoMo) or <code>*185#</code> (Airtel Money) on your phone.</li>
+                    <li>Select <strong>Send Money</strong> to the workshop number above.</li>
+                    <li>Enter your <strong>Order Reference</strong> (<span class="mono js-active-ref-inline">DVD-...</span>) as the payment reason/reference.</li>
+                    <li>Our Workshop Office reconciles your payment and updates your balance live in <strong>Quotes &amp; Orders</strong>.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Account Settings & Profile Panel -->
+          <div id="dash-panel-profile" class="dash-panel" hidden>
+            <div class="dash-panel-head">
+              <div>
+                <h3>Account Settings</h3>
+                <p class="dash-panel-desc">Keep your name, delivery address in Uganda, WhatsApp contact, and credentials up to date.</p>
+              </div>
+            </div>
+            <form id="profile-form" class="local-auth-form settings-form-card">
+              <div class="settings-two-col">
+                <label>Full name<input type="text" name="name" id="prof-name" required></label>
+                <label>WhatsApp phone number<input type="tel" name="whatsapp" id="prof-wa" required></label>
+              </div>
+              <label>Delivery location<input type="text" name="location" id="prof-loc" required placeholder="e.g. Kololo, Kampala"></label>
+              <label>New password (optional, local accounts)<input type="password" name="password" placeholder="Leave blank to keep current"></label>
+              <div id="profile-error" class="errors" role="alert"></div>
+              <div id="profile-success" class="notice success" role="status" hidden>Profile updated successfully.</div>
+              <button type="submit" class="button primary">Save account settings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="account-footer-links">
+        <a href="/" class="text-link">Return to the shop</a>
+        <a href="/admin" class="text-link">Workshop office sign-in</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

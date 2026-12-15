@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net - Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Startup connection test path
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // 3. Security Helper Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation Blueprint for UserProfile
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'phone', 'location', 'avatarUrl', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 40)) &&
+        (!('location' in data) || (data.location is string && data.location.size() <= 160)) &&
+        (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 150000));
+    }
+
+    function isValidSavedItem(data) {
+      return data.keys().hasAll(['productId']) &&
+        data.keys().hasOnly(['productId', 'savedAt']) &&
+        data.productId is string && data.productId.size() >= 1 && data.productId.size() <= 100;
+    }
+
+    function isValidCustomerOrder(data) {
+      return data.keys().hasAll(['orderRef', 'status']) &&
+        data.keys().hasOnly(['orderRef', 'quoteRef', 'orderId', 'status', 'description', 'total', 'paid', 'fulfilment', 'adminReply', 'adminReplyAt', 'createdAt', 'updatedAt']) &&
+        data.orderRef is string && data.orderRef.size() >= 1 && data.orderRef.size() <= 64 &&
+        data.status is string && data.status.size() >= 1 && data.status.size() <= 32 &&
+        (!('quoteRef' in data) || (data.quoteRef is string && data.quoteRef.size() <= 64)) &&
+        (!('orderId' in data) || data.orderId is int || data.orderId == null) &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+        (!('total' in data) || (data.total is int && data.total >= 0)) &&
+        (!('paid' in data) || (data.paid is int && data.paid >= 0)) &&
+        (!('fulfilment' in data) || (data.fulfilment is string && data.fulfilment.size() <= 40)) &&
+        (!('adminReply' in data) || (data.adminReply is string && data.adminReply.size() <= 800)) &&
+        (!('adminReplyAt' in data) || (data.adminReplyAt is string && data.adminReplyAt.size() <= 64)) &&
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64)) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    function isValidCustomerNotification(data) {
+      return data.keys().hasAll(['id', 'kind', 'title', 'message', 'read']) &&
+        data.keys().hasOnly(['id', 'kind', 'title', 'message', 'orderRef', 'quoteRef', 'orderId', 'read', 'createdAt']) &&
+        data.id is string && data.id.size() >= 1 && data.id.size() <= 120 &&
+        data.kind is string && data.kind.size() >= 1 && data.kind.size() <= 32 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1000 &&
+        data.read is bool &&
+        (!('orderRef' in data) || (data.orderRef is string && data.orderRef.size() <= 64)) &&
+        (!('quoteRef' in data) || (data.quoteRef is string && data.quoteRef.size() <= 64)) &&
+        (!('orderId' in data) || data.orderId is int || data.orderId == null) &&
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    // User Profile Documents - strictly isolated to account owner
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow create: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming()) && incoming().uid == request.auth.uid;
+      allow update: if isOwner(userId) && isValidId(userId) &&
+        isValidUserProfile(incoming()) && incoming().uid == existing().uid;
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Shortlisted Wishlist Subcollection
+      match /savedItems/{itemId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(itemId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(itemId) && isValidSavedItem(incoming());
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(itemId);
+      }
+
+      // Commissioned Orders & Quotes Subcollection
+      match /orders/{orderDocId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(orderDocId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(orderDocId) && isValidCustomerOrder(incoming());
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(orderDocId);
+      }
+
+      // Real-time Order Status & Admin Reply Notifications Subcollection
+      match /notifications/{notifId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(notifId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create, update: if isOwner(userId) && isValidId(userId) && isValidId(notifId) && isValidCustomerNotification(incoming());
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(notifId);
+      }
+    }
+  }
+}

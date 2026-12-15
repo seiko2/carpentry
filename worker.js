@@ -2,6 +2,7 @@ import {customer} from './customer.js';
 import {shop,seed} from './shop.js';
 import {auth,json,fail} from './auth.js';
 import {admin} from './admin.js';
+import {gmail} from './gmail.js';
 import {asset} from './assets.js';
 
 async function limitedRequest(req,limit){
@@ -17,17 +18,30 @@ async function limitedRequest(req,limit){
 export default {async fetch(request,env){
   const {pathname:path,origin}=new URL(request.url);
   try{
+    if(path==='/auth/callback'||path==='/auth/callback/'){
+      return await customer(request,env,path);
+    }
     if(!path.startsWith('/api/')){
       if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
+      if(path.startsWith('/assets/uploads/')){
+        const name=path.slice('/assets/uploads/'.length);
+        if(!/^[a-zA-Z0-9._-]+$/.test(name))return new Response('Page not found',{status:404});
+        const file=(await env.FILES.get('catalogue/'+name))||(await env.FILES.get(name));
+        if(!file||!file.body)return new Response('Page not found',{status:404});
+        const ext=name.split('.').pop().toLowerCase();
+        const ct=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg';
+        return new Response(request.method==='HEAD'?null:file.body,{headers:{'Content-Type':ct,'Cache-Control':'public, max-age=31536000, immutable','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+      }
       return asset(path,request.method);
     }
     if(request.method==='POST'||request.method==='PATCH'||request.method==='PUT'||request.method==='DELETE'){
       const source=request.headers.get('Origin');
       if(source && source!==origin)fail('Cross-site submission rejected.',403);
-      if(request.headers.get('sec-fetch-site')==='cross-site')fail('Cross-site submission rejected.',403);
-      request=await limitedRequest(request,path==='/api/quote'?4300000:65536);
+      if(!source && request.headers.get('sec-fetch-site')==='cross-site')fail('Cross-site submission rejected.',403);
+      request=await limitedRequest(request,(path==='/api/quote'||path==='/api/design-brief'||path==='/api/admin/product-image')?4300000:65536);
     }
-    if(path.startsWith('/api/customer/'))return await customer(request,env,path);
+    if(path.startsWith('/api/customer/') && !['/api/customer/orders','/api/customer/quotes','/api/customer/claim','/api/customer/notifications','/api/customer/notifications/read'].includes(path))return await customer(request,env,path);
+    if(path.startsWith('/api/gmail/'))return await gmail(request,env,path);
     if(path.startsWith('/api/admin/')){
       const result=await auth(request,env,path);if(result)return result;
       await seed(env.DB);
