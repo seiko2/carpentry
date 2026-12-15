@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/store.css">
   <link rel="stylesheet" href="/account/account.css">
+  <script defer src="/notify-sound.js"></script>
   <script type="module" src="/account/account.js"></script>
 </head>
 <body class="account-page">
@@ -145,7 +146,10 @@
             <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dashtab="orders">
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
               <span>Quotes &amp; Orders</span>
-              <span class="menu-count" id="dash-orders-count">0</span>
+              <span class="dash-tab-badges">
+                <span class="menu-notif-badge" id="dash-notif-badge" hidden aria-label="Unread workshop updates">0</span>
+                <span class="menu-count" id="dash-orders-count">0</span>
+              </span>
             </button>
             <button type="button" class="dash-tab" role="tab" aria-selected="false" data-dashtab="wishlist">
               <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
@@ -161,6 +165,20 @@
               <span>Account Settings</span>
             </button>
           </nav>
+
+          <div class="portal-alert-controls" id="portal-alert-controls">
+            <div class="portal-alert-row">
+              <span class="portal-alert-label">Workshop Alerts</span>
+              <span class="menu-notif-badge" id="sidebar-notif-pill" hidden>0 new</span>
+            </div>
+            <div class="portal-sound-row">
+              <button type="button" class="sound-toggle-btn" id="dash-sound-toggle" aria-pressed="true" title="Toggle real-time notification chime">
+                <span id="dash-sound-icon" aria-hidden="true"></span>
+                <span id="dash-sound-label">Sound On</span>
+              </button>
+              <button type="button" class="sound-test-btn" id="dash-sound-test" title="Play sample workshop chime">Test chime</button>
+            </div>
+          </div>
 
           <button class="button secondary-btn portal-signout-btn" id="logout" hidden type="button">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
@@ -178,6 +196,7 @@
                 <span class="live-notif-count" id="live-notif-count">1 unread</span>
               </div>
               <div class="live-notif-head-actions">
+                <button type="button" class="live-notif-toggle" id="live-notif-sound-btn" aria-pressed="true">Sound On</button>
                 <button type="button" class="live-notif-toggle" id="live-notif-expand" hidden>Show all</button>
                 <button type="button" class="live-notif-markall" id="live-notif-markall">Mark all read</button>
               </div>

@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/store.css">
+  <script defer src="/notify-sound.js"></script>
   <script defer src="/store.js"></script>
 </head>
 <body>
@@ -39,6 +40,7 @@
         <img id="nav-account-avatar" class="nav-avatar-img" alt="" hidden>
         <svg id="nav-account-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
         <span id="nav-account-text">Account</span>
+        <span id="nav-notif-badge" class="nav-notif-badge" hidden aria-label="Unread workshop updates">0</span>
       </a>
     </nav>
     <button id="open-cart" class="cart-trigger" type="button" aria-label="Open shopping cart">

@@ -570,6 +570,18 @@ test('admin product image upload & serving plus real-time customer notifications
   await req('/api/customer/notifications/read','POST',{all:true},custCookie);
   const notifsAfter=await (await req('/api/customer/notifications','GET',null,custCookie)).json();
   assert.equal(notifsAfter.unreadCount,0);
+
+  // Verify shared real-time chime asset and badge elements are bundled and served
+  const soundRes=await req('/notify-sound.js');
+  assert.equal(soundRes.status,200);
+  assert.match(await soundRes.text(),/window\.dvdSound/);
+
+  const acctHtml=await (await req('/account/')).text();
+  assert.match(acctHtml,/id="dash-notif-badge"/);
+  assert.match(acctHtml,/id="dash-sound-toggle"/);
+
+  const storeHtml=await (await req('/')).text();
+  assert.match(storeHtml,/id="nav-notif-badge"/);
 });
 
 

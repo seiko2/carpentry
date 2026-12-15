@@ -286,6 +286,31 @@
   flex: 1;
   white-space: nowrap;
 }
+.dash-tab-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+.menu-notif-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.42rem;
+  border-radius: 999px;
+  background: #b45309;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.45);
+  animation: badgePulse 2.2s infinite;
+}
+.dash-tab[aria-selected="true"] .menu-notif-badge {
+  background: #f59e0b;
+  color: #1b1814;
+}
 .menu-count {
   font-size: 0.75rem;
   font-weight: 700;
@@ -297,6 +322,69 @@
 .dash-tab[aria-selected="true"] .menu-count {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
+}
+.portal-alert-controls {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.portal-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.portal-alert-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.portal-sound-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sound-toggle-btn,
+.sound-test-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.28rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--olive);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sound-toggle-btn {
+  flex: 1;
+}
+.sound-toggle-btn:hover,
+.sound-test-btn:hover {
+  border-color: var(--olive);
+  background: #edf3eb;
+}
+.sound-toggle-btn.is-muted {
+  color: var(--muted);
+  background: #f3efe6;
+}
+.sound-test-btn {
+  color: var(--ink);
+}
+@keyframes badgePulse {
+  0% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(180, 83, 9, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
 }
 .portal-signout-btn {
   width: 100%;

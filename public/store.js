@@ -179,10 +179,10 @@ if (typeof IntersectionObserver !== 'undefined' && !window.matchMedia('(prefers-
 }
 
 let toastTimer;
-function announce(message) {
+function announce(message, durationMs = 2700) {
   $('toast').textContent = message;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 2700);
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, durationMs);
 }
 function priced(product) { return product.price != null && Number.isSafeInteger(Number(product.price)) && Number(product.price) > 0; }
 
@@ -1722,7 +1722,82 @@ $('track-form').addEventListener('submit', e => {
 
 /* Quote request form + Optional Account Prompt / WhatsApp Fallback */
 const WORKSHOP_WHATSAPP_NUMBER = '256778676138';
+const BASE_STORE_TITLE = document.title;
 let pendingQuoteSubmission = null;
+let knownStorefrontUnreadIds = new Set();
+let storefrontNotifReady = false;
+let storefrontNotifTimer = null;
+let storefrontSyncChannel = null;
+
+function updateStorefrontBadge(unreadCount) {
+  const count = Math.max(0, Number(unreadCount || 0));
+  const badge = $('nav-notif-badge');
+  const link = $('nav-account-link');
+  const label = count > 9 ? '9+' : String(count);
+
+  if (badge) {
+    badge.textContent = label;
+    badge.hidden = count === 0;
+    badge.classList.toggle('is-live', count > 0);
+  }
+  if (link) {
+    link.classList.toggle('has-unread', count > 0);
+    link.setAttribute('aria-label', count > 0 ? `Account (${count} unread workshop updates)` : 'Account');
+  }
+  document.title = count > 0 ? `(${count}) ${BASE_STORE_TITLE}` : BASE_STORE_TITLE;
+}
+
+async function pollStorefrontNotifications() {
+  if (!signedInCustomer) return;
+  try {
+    const res = await fetch('/api/customer/notifications', { credentials: 'include', cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = Array.isArray(data.notifications) ? data.notifications : [];
+    const unread = list.filter(n => !n.read);
+
+    if (!storefrontNotifReady) {
+      knownStorefrontUnreadIds = new Set(unread.map(n => String(n.id)));
+      storefrontNotifReady = true;
+      updateStorefrontBadge(unread.length);
+      return;
+    }
+
+    const newlyArrived = unread.filter(n => !knownStorefrontUnreadIds.has(String(n.id)));
+    knownStorefrontUnreadIds = new Set(unread.map(n => String(n.id)));
+    updateStorefrontBadge(unread.length);
+
+    if (newlyArrived.length > 0) {
+      const top = newlyArrived[0];
+      window.dvdSound?.playChime?.(top.kind);
+      announce(`${top.title || 'Workshop update'}: ${top.message || 'Check your account dashboard.'}`, 4800);
+    }
+  } catch {}
+}
+
+function startStorefrontNotifWatcher() {
+  if (storefrontNotifTimer) clearInterval(storefrontNotifTimer);
+  pollStorefrontNotifications();
+
+  if (!storefrontSyncChannel && 'BroadcastChannel' in window) {
+    storefrontSyncChannel = new BroadcastChannel('dvd-workshop-sync');
+    storefrontSyncChannel.onmessage = evt => {
+      if (evt?.data?.type === 'workshop_update' || evt?.data?.type === 'workshop-update') {
+        pollStorefrontNotifications();
+      }
+    };
+  }
+  if (!window.__dvdStorefrontFocusHooked) {
+    window.__dvdStorefrontFocusHooked = true;
+    window.addEventListener('focus', () => pollStorefrontNotifications());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) pollStorefrontNotifications();
+    });
+  }
+  storefrontNotifTimer = setInterval(() => {
+    if (!document.hidden && signedInCustomer) pollStorefrontNotifications();
+  }, 6000);
+}
 
 function applyCustomerSessionToUI(user) {
   if (!user) return;
@@ -1752,6 +1827,7 @@ function applyCustomerSessionToUI(user) {
       form.phone.value = user.whatsapp;
     }
   }
+  startStorefrontNotifWatcher();
 }
 
 function buildWhatsAppQuoteUrl(snapshot, quote) {

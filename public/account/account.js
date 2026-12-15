@@ -31,6 +31,12 @@ const STATUS_ICONS = {
   info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
 };
 
+const SOUND_ICONS = {
+  on: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  off: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>'
+};
+
+const BASE_PORTAL_TITLE = document.title;
 const money = value => new Intl.NumberFormat('en-UG', { style: 'currency', currency: 'UGX', maximumFractionDigits: 0 }).format(Number(value || 0));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -47,6 +53,9 @@ let unsubOrders = null;
 let lastOrderSnapshotKey = '';
 let lastNotifSnapshotKey = '';
 let activeFbUid = '';
+let knownUnreadIds = new Set();
+let locallyReadIds = new Set();
+let notifsBaselineReady = false;
 
 function showStatus(variant, iconKey, message) {
   statusBanner.classList.remove('is-signed', 'is-warn');
@@ -425,10 +434,66 @@ function formatNotifTime(iso) {
   return iso.slice(0, 10);
 }
 
+function updatePortalUnreadBadges(unreadCount) {
+  const count = Math.max(0, Number(unreadCount || 0));
+  const menuBadge = document.querySelector('#dash-notif-badge');
+  const sidebarPill = document.querySelector('#sidebar-notif-pill');
+  const label = count > 99 ? '99+' : String(count);
+
+  if (menuBadge) {
+    menuBadge.textContent = label;
+    menuBadge.hidden = count === 0;
+  }
+  if (sidebarPill) {
+    sidebarPill.textContent = count === 1 ? '1 new' : `${label} new`;
+    sidebarPill.hidden = count === 0;
+  }
+  document.title = count > 0 ? `(${label}) ${BASE_PORTAL_TITLE}` : BASE_PORTAL_TITLE;
+}
+
+function renderSoundControls() {
+  const muted = Boolean(window.dvdSound?.isMuted?.());
+  const toggleBtn = document.querySelector('#dash-sound-toggle');
+  const iconEl = document.querySelector('#dash-sound-icon');
+  const labelEl = document.querySelector('#dash-sound-label');
+  const bannerBtn = document.querySelector('#live-notif-sound-btn');
+
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-pressed', String(!muted));
+    toggleBtn.classList.toggle('is-muted', muted);
+  }
+  if (iconEl) iconEl.innerHTML = muted ? SOUND_ICONS.off : SOUND_ICONS.on;
+  if (labelEl) labelEl.textContent = muted ? 'Muted' : 'Sound On';
+  if (bannerBtn) {
+    bannerBtn.setAttribute('aria-pressed', String(!muted));
+    bannerBtn.textContent = muted ? 'Sound Muted' : 'Sound On';
+  }
+}
+
+function handleIncomingNotifications(nextList, { isBaseline = false } = {}) {
+  const normalized = nextList.map(n => locallyReadIds.has(n.id) ? { ...n, read: true } : n);
+  const unread = normalized.filter(n => !n.read);
+
+  if (isBaseline || !notifsBaselineReady) {
+    knownUnreadIds = new Set(unread.map(n => n.id));
+    notifsBaselineReady = true;
+    return normalized;
+  }
+
+  const newlyArrived = unread.filter(n => !knownUnreadIds.has(n.id));
+  for (const n of unread) knownUnreadIds.add(n.id);
+
+  if (newlyArrived.length > 0) {
+    window.dvdSound?.playChime?.(newlyArrived[0].kind);
+  }
+  return normalized;
+}
+
 function renderNotificationBanner() {
   const banner = document.querySelector('#live-notification-banner');
-  if (!banner) return;
   const unread = liveNotifications.filter(n => !n.read);
+  updatePortalUnreadBadges(unread.length);
+  if (!banner) return;
   if (!unread.length) {
     banner.hidden = true;
     expandedNotifications = false;
@@ -502,8 +567,14 @@ function renderNotificationBanner() {
 
 async function markNotificationsRead(id = null) {
   if (id) {
+    locallyReadIds.add(id);
+    knownUnreadIds.delete(id);
     liveNotifications = liveNotifications.map(n => n.id === id ? { ...n, read: true } : n);
   } else {
+    for (const n of liveNotifications) {
+      locallyReadIds.add(n.id);
+      knownUnreadIds.delete(n.id);
+    }
     liveNotifications = liveNotifications.map(n => ({ ...n, read: true }));
   }
   lastNotifSnapshotKey = '';
@@ -553,6 +624,10 @@ function cleanupRealtimeSync() {
     unsubOrders();
     unsubOrders = null;
   }
+  notifsBaselineReady = false;
+  knownUnreadIds.clear();
+  locallyReadIds.clear();
+  updatePortalUnreadBadges(0);
   window.removeEventListener('focus', onWindowWake);
   document.removeEventListener('visibilitychange', onVisibilityWake);
 }
@@ -575,7 +650,7 @@ async function syncRealtimeUpdates(forceRender = false, fsOrdersOverride = null)
     ]);
     if (notifRes.ok) {
       const notifJson = await notifRes.json();
-      const mergedNotifs = mergeNotifications(notifJson.notifications || [], liveNotifications.filter(x => x.read));
+      const mergedNotifs = handleIncomingNotifications(mergeNotifications(notifJson.notifications || [], []));
       const notifKey = makeNotifSnapshotKey(mergedNotifs);
       if (forceRender || notifKey !== lastNotifSnapshotKey) {
         liveNotifications = mergedNotifs;
@@ -624,11 +699,12 @@ async function syncRealtimeUpdates(forceRender = false, fsOrdersOverride = null)
 function startRealtimeSync(fbUid) {
   cleanupRealtimeSync();
   activeFbUid = fbUid || '';
+  notifsBaselineReady = true;
 
   if ('BroadcastChannel' in window) {
     broadcastChan = new BroadcastChannel('dvd-workshop-sync');
     broadcastChan.onmessage = evt => {
-      if (evt?.data?.type === 'workshop-update') {
+      if (evt?.data?.type === 'workshop_update' || evt?.data?.type === 'workshop-update') {
         syncRealtimeUpdates(true);
       }
     };
@@ -641,7 +717,7 @@ function startRealtimeSync(fbUid) {
 
   if (fbUid) {
     unsubNotifs = subscribeUserNotifications(fbUid, fsNotifs => {
-      const merged = mergeNotifications(liveNotifications, fsNotifs);
+      const merged = handleIncomingNotifications(mergeNotifications(liveNotifications, fsNotifs));
       const notifKey = makeNotifSnapshotKey(merged);
       if (notifKey !== lastNotifSnapshotKey) {
         liveNotifications = merged;
@@ -796,7 +872,7 @@ async function loadDashboard(user) {
 
     if (notifRes.ok) {
       const notifJson = await notifRes.json();
-      liveNotifications = mergeNotifications(notifJson.notifications || []);
+      liveNotifications = handleIncomingNotifications(mergeNotifications(notifJson.notifications || []), { isBaseline: true });
       lastNotifSnapshotKey = makeNotifSnapshotKey(liveNotifications);
       renderNotificationBanner();
     }
@@ -1007,6 +1083,24 @@ if (liveNotifViewBtn) {
     switchDashboardTab('orders');
   };
 }
+
+function togglePortalSound() {
+  if (!window.dvdSound) return;
+  const nextMuted = !window.dvdSound.isMuted();
+  window.dvdSound.setMuted(nextMuted);
+  renderSoundControls();
+  if (!nextMuted) {
+    window.dvdSound.unlock().then(() => window.dvdSound.playChime('status_change', true));
+  }
+}
+
+document.querySelector('#dash-sound-toggle')?.addEventListener('click', togglePortalSound);
+document.querySelector('#live-notif-sound-btn')?.addEventListener('click', togglePortalSound);
+document.querySelector('#dash-sound-test')?.addEventListener('click', () => {
+  window.dvdSound?.unlock().then(() => window.dvdSound.playChime('admin_reply', true));
+});
+window.addEventListener('dvd:soundchange', renderSoundControls);
+renderSoundControls();
 
 /* Filter chips, copy buttons, notification list actions, wishlist remove & Pay Workshop buttons */
 document.addEventListener('click', e => {
