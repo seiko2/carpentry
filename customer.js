@@ -6,13 +6,14 @@ const callback='/api/customer/callback';
 const googleCallback='/auth/callback';
 const STATE_COOKIE='oauth_state_nonce';
 const SESSION_COOKIE='__Host-dvd_customer';
+const LOCAL_SESSION_COOKIE='dvd_customer';
 const STATE_TTL_MS=10*60*1000;
 const MAX_PENDING_STATES=1000;
 const stateStore=(globalThis.__googleOAuthStates??=new Map());
 
 function cookie(req,name){return (req.headers.get('Cookie')||'').split('; ').find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';}
 function cookieAttrs(isHttps,path='/'){
-  return `; Path=${path}; HttpOnly; SameSite=None${isHttps?'; Secure':''}`;
+  return `; Path=${path}; HttpOnly; SameSite=${isHttps?'None; Secure':'Lax'}`;
 }
 function setCookie(name,value,age,isHttps=true,path='/'){
   return `${name}=${value}${cookieAttrs(isHttps,path)}; Max-Age=${age}`;
@@ -114,7 +115,7 @@ async function session(db,identity,label,previous,isHttps=true){
   const key=crypto.randomUUID();
   const now=Math.floor(Date.now()/1000);
   await db.batch([db.prepare('DELETE FROM customer_sessions WHERE expires<=? OR hash=?').bind(now,await hash(previous)),db.prepare('INSERT INTO customer_sessions VALUES(?,?,?,?)').bind(await hash(key),identity,label,now+86400*7)]);
-  return setCookie(SESSION_COOKIE,key,604800,isHttps,'/');
+  return setCookie(isHttps?SESSION_COOKIE:LOCAL_SESSION_COOKIE,key,604800,isHttps,'/');
 }
 const FIREBASE_PROJECT_ID='gen-lang-client-0030166188';
 const FIREBASE_JWK_URL='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -161,8 +162,9 @@ async function verifyFirebaseIdToken(idToken,projectId=FIREBASE_PROJECT_ID){
 export async function customer(req,env,path){
   const url=new URL(req.url),issuer=config(env),google=directGoogleConfig(env);
   const appOrigin=getAppOrigin(env,req.url);
-  const isHttps=appOrigin.startsWith('https://')||url.protocol==='https:';
-  const previous=cookie(req,SESSION_COOKIE);
+  const isHttps=url.protocol==='https:';
+  const flowCookie=isHttps?'__Host-dvd_flow':'dvd_flow';
+  const previous=cookie(req,isHttps?SESSION_COOKIE:LOCAL_SESSION_COOKIE)||cookie(req,isHttps?LOCAL_SESSION_COOKIE:SESSION_COOKIE);
 
   if(path==='/api/customer/session'&&req.method==='GET'){
     const sess=previous?await env.DB.prepare('SELECT identity,label FROM customer_sessions WHERE hash=? AND expires>?').bind(await hash(previous),Math.floor(Date.now()/1000)).first():null;
@@ -239,7 +241,7 @@ export async function customer(req,env,path){
     const reqOrigin=req.headers.get('Origin');
     if(reqOrigin&&reqOrigin!==appOrigin&&reqOrigin!==url.origin)return json({error:'Forbidden origin.'},403);
     await env.DB.prepare('DELETE FROM customer_sessions WHERE hash=?').bind(await hash(previous)).run();
-    return json({ok:true},200,{'Set-Cookie':setCookie(SESSION_COOKIE,'',0,isHttps,'/')});
+    return json({ok:true},200,{'Set-Cookie':setCookie(isHttps?SESSION_COOKIE:LOCAL_SESSION_COOKIE,'',0,isHttps,'/')});
   }
   if(path==='/api/customer/signup'&&req.method==='POST'){
     const reqOrigin=req.headers.get('Origin');
@@ -365,11 +367,11 @@ export async function customer(req,env,path){
     await throttle(req,env.DB,'customer-login',30,300);
     const verifier=crypto.randomUUID()+crypto.randomUUID(),state=crypto.randomUUID();
     const query=new URLSearchParams({client_id:env.AUTH0_CLIENT_ID,response_type:'code',scope:'openid profile email',connection:env['AUTH0_CONNECTION_'+choices[provider]],redirect_uri:appOrigin+callback,code_challenge:await challenge(verifier),code_challenge_method:'S256',state,prompt:'login'});
-    return redirect(issuer+'/authorize?'+query,[setCookie('__Host-dvd_flow',state+'.'+verifier,600,isHttps,'/')]);
+    return redirect(issuer+'/authorize?'+query,[setCookie(flowCookie,state+'.'+verifier,600,isHttps,'/')]);
   }
   if(path===callback){
-    const [state,verifier]=cookie(req,'__Host-dvd_flow').split('.');
-    const clear=setCookie('__Host-dvd_flow','',0,isHttps,'/');
+    const [state,verifier]=cookie(req,flowCookie).split('.');
+    const clear=setCookie(flowCookie,'',0,isHttps,'/');
     const failure=()=>redirect(account+'?status=retry',[clear]);
     if(!issuer||!state||!verifier||url.searchParams.get('state')!==state||!url.searchParams.get('code'))return failure();
     try{
